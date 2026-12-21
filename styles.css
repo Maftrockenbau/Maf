@@ -1,165 +1,72 @@
-body {
-    font-family: Arial, sans-serif;
-    background-color: rgb(208, 210, 209);
-    /* Soft Mint Green background color */
-    margin: 0;
-    color: black;
+@font-face{font-family:Anybody;src:url(anybody.woff2) format("woff2");font-weight:100 900;font-stretch:50% 150%;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(instrument-sans.woff2) format("woff2");font-weight:400 700;font-stretch:75% 100%;font-display:swap}
+:root{--kreide:#1d3fc4;--kreide-tief:#142c8f;--wolle:#f3c52f;--platte:#e6e9ee;--stahl:#5c6780;--tinte:#101b45;--weiss:#fff;--rand:clamp(1.25rem,5vw,5rem)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{font:400 1.0625rem/1.6 "Instrument Sans",sans-serif;color:var(--tinte);background:var(--weiss)}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:.2em}
+ul{list-style:none;padding:0}
+h1,h2,.gross{font-family:Anybody,sans-serif;font-stretch:125%;font-weight:800;line-height:1.02;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:clamp(2rem,4.6vw,3.75rem)}
+h3{font-size:1.25rem;line-height:1.25;font-weight:650}
+:focus-visible{outline:3px solid var(--wolle);outline-offset:3px;box-shadow:0 0 0 3px var(--tinte)}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:#fff;color:var(--tinte);padding:.75rem 1rem;z-index:20}
+
+.kopf{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:2rem;padding:.8rem var(--rand);background:var(--kreide);color:#fff}
+.marke{display:flex;align-items:center;gap:.7rem;margin-right:auto;text-decoration:none;font-family:Anybody;font-stretch:115%;font-weight:750;font-size:1.1rem}
+.marke img{height:34px;width:auto}
+.kopf nav ul{display:flex;gap:1.75rem}
+.kopf nav a{text-decoration:none;padding:.6rem 0}.kopf nav a:hover{text-decoration:underline}
+.knopf{display:inline-block;border:0;font:650 1.0625rem/1.2 "Instrument Sans",sans-serif;text-decoration:none;padding:1rem 1.4rem;background:var(--wolle);color:var(--tinte);cursor:pointer}
+.knopf:hover{background:#ffd84f}
+.kopf .knopf{padding:.7rem 1rem;font-size:1rem}
+
+.start{background:var(--kreide);color:#fff;padding-top:clamp(2.5rem,7vw,6rem);overflow:hidden}
+.start-text{padding:0 var(--rand);display:grid;grid-template-columns:minmax(0,2fr) minmax(17rem,1fr);gap:2rem 4rem;align-items:end}
+h1{font-size:clamp(2.05rem,5.9vw,5.6rem)}
+.start-text p{max-width:34ch;font-size:1.125rem;margin-bottom:1.5rem}
+.wand{margin-top:clamp(2.5rem,5vw,4.5rem)}
+.wand svg{width:100%;height:clamp(230px,34vw,460px)}
+.regler{background:var(--kreide-tief);padding:1rem var(--rand) 1.25rem;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 2rem}
+.regler label{font-weight:600}
+.regler input{flex:1 1 16rem;accent-color:var(--wolle);height:2.75rem;cursor:ew-resize}
+.regler output{min-width:15rem}
+
+.teil{padding:clamp(4rem,9vw,8rem) var(--rand)}
+.leistung{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:1.5rem 4rem;align-items:center;margin-top:3rem}
+.leistung h3{font-family:Anybody;font-stretch:112%;font-weight:700;font-size:clamp(1.5rem,2.8vw,2.3rem);line-height:1.12;margin-bottom:1rem}
+.leistung ul{columns:2;column-gap:2.5rem;font-size:1.125rem}
+.leistung li{padding:.25rem 0;break-inside:avoid}
+
+.projekte{background:var(--platte)}
+.liste{display:grid;grid-template-columns:1fr 1fr;gap:3rem 1.75rem;margin-top:3rem}
+.liste li:first-child,.liste li:last-child{grid-column:1/-1}
+.liste svg,.leistung svg{width:100%;height:auto}
+.liste h3{margin-top:1.1rem;font-family:Anybody;font-stretch:110%;font-weight:700;font-size:clamp(1.2rem,1.9vw,1.6rem)}
+.liste p:empty{display:none}
+.liste a:hover{color:var(--kreide)}
+.notiz{margin-top:2.5rem;color:#46506a}
+
+.kontakt{background:var(--tinte);color:#fff;display:grid;grid-template-columns:1fr 1fr;gap:3rem 5rem}
+.kontakt address{font-style:normal;margin-top:2rem;display:grid;gap:1.1rem;font-size:1.125rem}
+.kontakt .tel{font-family:Anybody;font-stretch:100%;font-weight:700;font-size:clamp(1.4rem,2.7vw,2.2rem);text-decoration-color:var(--wolle)}
+form{display:grid;gap:1.1rem}
+form label{display:grid;gap:.35rem;font-weight:600}
+form input,form select,form textarea{font:inherit;font-weight:400;color:var(--tinte);background:#fff;border:0;border-radius:0;padding:.85rem;width:100%;min-height:3.1rem}
+form .knopf{justify-self:start}
+.fehler{background:var(--wolle);color:var(--tinte);padding:.75rem 1rem;font-weight:600}
+.hinweis{font-size:.95rem;color:#c3cbe6}
+.fuss{background:var(--tinte);color:#fff;border-top:1px solid #3b4775;padding:1.75rem var(--rand);display:flex;flex-wrap:wrap;gap:.75rem 2rem}
+.fuss p{margin-right:auto}
+dialog{margin:auto;border:0}dialog::backdrop{background:rgb(16 27 69/.92)}
+.recht{max-width:46rem}.recht h1{font-size:clamp(2rem,5vw,3.25rem);margin-bottom:2rem}.recht h2{font-size:1.35rem;margin:2.25rem 0 .5rem;letter-spacing:0}.recht p{margin-bottom:.8rem}
+mark{background:var(--wolle);padding:0 .25em}
+
+@media(max-width:820px){
+ .kopf nav{display:none}
+ .start-text,.leistung,.kontakt{grid-template-columns:minmax(0,1fr)}
+ .liste{grid-template-columns:minmax(0,1fr);gap:2.25rem}
+ .leistung ul{columns:1}
 }
-
-header {
-    background-color: rgb(208, 210, 209);
-    /* Deep Teal header background color */
-    color: #fff;
-    /* Light Gray text color */
-    padding: 20px;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    /* Stack child elements vertically */
-    align-items: center;
-    /* Center child elements horizontally */
-}
-
-.logo-container {
-    max-width: 350px;
-    /* Adjust the maximum width for the logo */
-    margin: 20px 0;
-    /* Adjust the margin as needed */
-}
-
-.logo-container img {
-    width: 100%;
-    /* Make sure the image takes up the full width of the container */
-    height: auto;
-    border-radius: 50%;
-    /* Make the logo rounded */
-}
-
-.header-content {
-    max-width: 600px;
-    margin: 20px;
-    /* Adjust the margin as needed */
-}
-
-h1 {
-    font-size: 36px;
-    /* Larger font size */
-    margin-bottom: 10px;
-}
-
-p {
-    font-size: 18px;
-    /* Larger font size for the subtitle */
-
-}
-
-.container {
-    max-width: 800px;
-    margin: 0 auto;
-    padding: 10px;
-}
-
-.row {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 20px;
-}
-
-.pic {
-    flex: 0 0 48%;
-    text-align: center;
-    background-color: #fff;
-    /* White background color for pictures */
-    padding: 10px;
-    border-radius: 10px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-}
-
-img {
-    max-width: 100%;
-    height: auto;
-    border-radius: 5px;
-}
-
-.motivation-text {
-    color: #c4c5ba;
-    /* Sophisticated Sage text color */
-    margin-top: 20px;
-}
-
-footer {
-
-    background-color: rgb(66, 80, 86);
-    /* Deep Teal footer background color */
-    color: #ffffff;
-    /* White text color */
-    padding: 10px;
-    text-align: center;
-
-}
-
-.footer-container {
-    max-width: max-content;
-    margin: 0 auto;
-}
-
-header {
-    background-image: url('background.jpg');
-    background-size: cover;
-    background-position: center;
-
-
-    /* Light Gray text color */
-    padding: 20px;
-    text-align: center;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    /* Center vertically */
-}
-
-.logo-container {
-    color: #fff;
-    text-align: center;
-    margin: 0 auto;
-    /* This will center the logo horizontally */
-}
-
-
-.pic img {
-    max-width: 100%;
-    height: auto;
-}
-
-.pic {
-    flex: 0 0 48%;
-    text-align: center;
-    background-color: #fff;
-    padding: 10px;
-    border-radius: 10px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    margin-right: 20px;
-    /* Add more space between each pic div */
-    margin-bottom: 20px;
-    /* Add more space between rows */
-}
-
-ul {
-    font-size: 20px;
-    /* Adjust the font size to your preference */
-}
-
-/* Add a media query for screens smaller than 768px (typical phone width) */
-@media only screen and (max-width: 768px) {
-    .row {
-        flex-direction: column;
-        /* Change the flex direction to column for smaller screens */
-    }
-
-    .pic {
-        flex: 0 0 100%;
-        /* Change the flex to 100% width for smaller screens */
-        margin-right: 0;
-        /* Remove the right margin for better spacing */
-    }
-}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
